@@ -75,9 +75,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "author", content: "NUVE Advanced Skin Care" },
+      { name: "author", content: "NUVE Advanced Skincare" },
       { name: "theme-color", content: "#FBF7F2" },
-      { property: "og:site_name", content: "NUVE Advanced Skin Care" },
+      { property: "og:site_name", content: "NUVE Advanced Skincare" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
       { name: "twitter:card", content: "summary_large_image" },

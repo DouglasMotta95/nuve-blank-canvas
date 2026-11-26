@@ -8,13 +8,13 @@ import { brl } from "@/lib/format";
 export const Route = createFileRoute("/rastreio")({
   head: () => ({
     meta: [
-      { title: "Rastrear pedido — NUVE Advanced Skin Care" },
+      { title: "Rastrear pedido — NUVE Advanced Skincare" },
       {
         name: "description",
         content:
-          "Acompanhe seu pedido NUVE Advanced Skin Care: informe o número do pedido e o e-mail da compra para ver o status e o código de rastreio.",
+          "Acompanhe seu pedido NUVE Advanced Skincare: informe o número do pedido e o e-mail da compra para ver o status e o código de rastreio.",
       },
-      { property: "og:title", content: "Rastrear pedido — NUVE Advanced Skin Care" },
+      { property: "og:title", content: "Rastrear pedido — NUVE Advanced Skincare" },
       { property: "og:description", content: "Veja o status do seu pedido e o código de rastreio dos Correios." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

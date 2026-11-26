@@ -40,7 +40,7 @@ export function Footer() {
           <div>
             <p className="font-display text-xl tracking-[0.3em]">NUVE</p>
             <p className="mt-1 text-[8px] tracking-[0.24em] text-clay">ADVANCE SKINCARE</p>
-            <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-ash">Skincare de alta performance com tecnologia japonesa e ativos de última geração.</p>
+            <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-ash">Skincare de alta performance com tecnologia Japonesa e ativos de última geração.</p>
             <div className="mt-4 flex flex-col items-start gap-2">
               <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram da NUVE" className="inline-flex items-center gap-2 text-sm text-ash transition-colors hover:text-ink"><Instagram className="size-4" /> Instagram</a>
               <a href={tiktok} target="_blank" rel="noopener noreferrer" aria-label="Abrir TikTok da NUVE" className="inline-flex items-center gap-2 text-sm text-ash transition-colors hover:text-ink"><TikTokIcon className="size-4" /> TikTok</a>

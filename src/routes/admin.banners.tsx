@@ -33,7 +33,6 @@ type BannerRow = {
 };
 
 const PLACEMENTS = [
-  ["hero", "Banner principal / Slider"],
   ["japan", "Seção Japão"],
   ["science", "Ciência e tecnologia"],
   ["editorial", "Banner editorial"],
@@ -60,7 +59,7 @@ function AdminBanners() {
   const qc = useQueryClient();
   const upload = useServerFn(uploadMedia);
   const [creating, setCreating] = useState(false);
-  const [newPlacement, setNewPlacement] = useState("hero");
+  const [newPlacement, setNewPlacement] = useState("japan");
   const [newTitle, setNewTitle] = useState("");
   const [newFile, setNewFile] = useState<File | null>(null);
 
@@ -121,7 +120,7 @@ function AdminBanners() {
       <header>
         <h1 className="font-display text-3xl text-ink">Imagens e banners</h1>
         <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ash">
-          Cada imagem tem um local definido. Trocar o Slider não troca mais a seção Japão, Ciência ou os banners fixos.
+          Cada imagem tem um local definido. Trocar uma imagem não afeta as outras seções do site.
         </p>
       </header>
 

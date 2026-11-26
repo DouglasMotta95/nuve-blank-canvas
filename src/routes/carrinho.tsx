@@ -6,9 +6,9 @@ import { brl } from "@/lib/format";
 export const Route = createFileRoute("/carrinho")({
   head: () => ({
     meta: [
-      { title: "Sacola — NUVE Advanced Skin Care" },
+      { title: "Sacola — NUVE Advanced Skincare" },
       { name: "description", content: "Revise os itens da sua sacola NUVE e finalize a compra com segurança." },
-      { property: "og:title", content: "Sacola — NUVE Advanced Skin Care" },
+      { property: "og:title", content: "Sacola — NUVE Advanced Skincare" },
       { property: "og:description", content: "Revise seus séruns NUVE e finalize a compra." },
       { name: "robots", content: "noindex" },
     ],

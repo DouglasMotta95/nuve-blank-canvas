@@ -4,11 +4,11 @@ import { useProducts } from "@/lib/catalog";
 export const Route = createFileRoute("/ativos")({
   head: () => ({
     meta: [
-      { title: "Ativos & Tecnologia — NUVE Advanced Skin Care" },
+      { title: "Ativos & Tecnologia — NUVE Advanced Skincare" },
       {
         name: "description",
         content:
-          "PDRN, GHK-Cu, niacinamida e peptídeos: entenda os ativos por trás dos séruns NUVE Advanced Skin Care.",
+          "PDRN, GHK-Cu, niacinamida e peptídeos: entenda os ativos por trás dos séruns NUVE Advanced Skincare.",
       },
       { property: "og:title", content: "Ativos & Tecnologia — NUVE" },
       { property: "og:description", content: "A ciência por trás de cada fórmula NUVE." },

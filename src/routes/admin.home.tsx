@@ -34,8 +34,8 @@ type HomeContent = {
 
 const DEFAULTS: HomeContent = {
   hero_eyebrow: "NUVE Advance Skincare",
-  hero_title: "Tecnologia japonesa. Ativos selecionados. Skincare para a vida real.",
-  hero_subtitle: "A Nuve une a sofisticação do skincare japonês a fórmulas cuidadosamente desenvolvidas com ativos selecionados para transformar o cuidado com a pele em uma experiência simples, prática e especial.",
+  hero_title: "Tecnologia Japonesa. Ativos selecionados. Skincare para a vida real.",
+  hero_subtitle: "A Nuve une a sofisticação do Skincare Japonês a fórmulas cuidadosamente desenvolvidas com ativos selecionados para transformar o cuidado com a pele em uma experiência simples, prática e especial.",
   hero_primary_label: "Conheça os produtos",
   hero_secondary_label: "Conheça a NUVE",
   products_eyebrow: "A linha",
@@ -52,9 +52,9 @@ const DEFAULTS: HomeContent = {
   show_editorial: true,
   show_reviews: true,
   pillars: [
-    { title: "Formulações desenvolvidas no Japão", text: "Tecnologia e conhecimento em skincare traduzidos para uma rotina moderna de cuidados com a pele." },
+    { title: "Formulações desenvolvidas no Japão", text: "Tecnologia e conhecimento em Skincare traduzidos para uma rotina moderna de cuidados com a pele." },
     { title: "Ativos selecionados", text: "Fórmulas pensadas para unir cuidado, praticidade e uma experiência sofisticada no dia a dia." },
-    { title: "Menos complicação", text: "Uma proposta de skincare mais simples, sem perder intenção, tecnologia e sofisticação." },
+    { title: "Menos complicação", text: "Uma proposta de Skincare mais simples, sem perder intenção, tecnologia e sofisticação." },
     { title: "Beleza para a vida real", text: "Autocuidado que acompanha a rotina, com produtos que fazem sentido no uso diário." },
   ],
 };

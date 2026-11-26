@@ -2,14 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useBanners, useProducts, useReviews, useSetting } from "@/lib/catalog";
 import { ProductCard } from "@/components/site/ProductCard";
 import { AutoCarousel } from "@/components/site/AutoCarousel";
-import { HeroVisualSlider } from "@/components/site/HeroVisualSlider";
 import { VipListSection } from "@/components/site/VipListSection";
-import g1 from "@/assets/img-20260831-wa0026.jpg.asset.json";
 
 const DEFAULT_PILLARS = [
-  { title: "Formulações desenvolvidas no Japão", text: "Tecnologia e conhecimento em skincare traduzidos para uma rotina moderna de cuidados com a pele." },
+  { title: "Formulações desenvolvidas no Japão", text: "Tecnologia e conhecimento em Skincare traduzidos para uma rotina moderna de cuidados com a pele." },
   { title: "Ativos selecionados", text: "Fórmulas pensadas para unir cuidado, praticidade e uma experiência sofisticada no dia a dia." },
-  { title: "Menos complicação", text: "Uma proposta de skincare mais simples, sem perder intenção, tecnologia e sofisticação." },
+  { title: "Menos complicação", text: "Uma proposta de Skincare mais simples, sem perder intenção, tecnologia e sofisticação." },
   { title: "Beleza para a vida real", text: "Autocuidado que acompanha a rotina, com produtos que fazem sentido no uso diário." },
 ];
 
@@ -42,7 +40,7 @@ export const Route = createFileRoute("/")({
       { title: "NUVE Advance Skincare — Tecnologia, ativos e autocuidado" },
       { name: "description", content: "Conheça os séruns NUVE. Skincare sofisticado, formulações desenvolvidas no Japão e 10% OFF levando 2 ou mais unidades elegíveis." },
       { property: "og:title", content: "NUVE Advance Skincare" },
-      { property: "og:description", content: "Tecnologia japonesa. Ativos selecionados. Skincare para a vida real." },
+      { property: "og:description", content: "Tecnologia Japonesa. Ativos selecionados. Skincare para a vida real." },
     ],
   }),
   component: Home,
@@ -54,17 +52,11 @@ function Home() {
   const { data: reviews } = useReviews();
   const { data: home } = useSetting<HomeContent>("home_content");
 
-  const heroBanners = (banners ?? []).filter((banner) => banner.placement === "hero");
-  const hero = heroBanners[0];
   const japan = (banners ?? []).find((banner) => banner.placement === "japan");
   const editorial = (banners ?? []).filter((banner) => ["science", "editorial", "promotional", "fixed"].includes(banner.placement));
   const lineDetails = (banners ?? []).filter((banner) => banner.placement === "line_details");
   const pillars = home?.pillars?.length ? home.pillars : DEFAULT_PILLARS;
   const featuredProducts = (products ?? []).filter((product) => product.featured);
-
-  const heroSlides = heroBanners.length
-    ? heroBanners.map((banner) => ({ id: banner.id, image_desktop: banner.image_desktop, image_mobile: banner.image_mobile, title: banner.alt_text ?? banner.title }))
-    : [{ id: "fallback-hero", image_desktop: g1.url, image_mobile: null, title: "NUVE Advance Skincare" }];
 
   const gallerySlides = lineDetails.map((banner) => ({
     url: banner.image_desktop,
@@ -74,12 +66,11 @@ function Home() {
   return (
     <div className="nuve-reveal overflow-x-hidden">
       <section className="bg-blush/45">
-        <div className="w-full border-b border-border/60 bg-cream"><HeroVisualSlider slides={heroSlides} /></div>
-        <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-11 lg:px-4 lg:py-14">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-4 lg:py-24">
           <div className="mx-auto max-w-4xl text-center">
             <p className="eyebrow">{home?.hero_eyebrow ?? "NUVE Advance Skincare"}</p>
-            <h1 className="mx-auto mt-3 max-w-[17ch] font-display text-[38px] leading-[1.02] text-ink sm:text-[46px] md:text-[54px] lg:text-[62px]">{hero?.title ?? home?.hero_title ?? "Tecnologia japonesa. Ativos selecionados. Skincare para a vida real."}</h1>
-            <p className="mx-auto mt-5 max-w-[58ch] text-[15px] leading-relaxed text-ash">{hero?.subtitle ?? home?.hero_subtitle ?? "A Nuve une a sofisticação do skincare japonês a fórmulas cuidadosamente desenvolvidas com ativos selecionados para transformar o cuidado com a pele em uma experiência simples, prática e especial."}</p>
+            <h1 className="mx-auto mt-3 max-w-[17ch] font-display text-[38px] leading-[1.02] text-ink sm:text-[46px] md:text-[54px] lg:text-[62px]">{home?.hero_title ?? "Tecnologia Japonesa. Ativos selecionados. Skincare para a vida real."}</h1>
+            <p className="mx-auto mt-5 max-w-[58ch] text-[15px] leading-relaxed text-ash">{home?.hero_subtitle ?? "A Nuve une a sofisticação do Skincare Japonês a fórmulas cuidadosamente desenvolvidas com ativos selecionados para transformar o cuidado com a pele em uma experiência simples, prática e especial."}</p>
             <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link to="/loja" className="inline-flex min-h-12 items-center justify-center bg-ink px-8 py-4 text-[11px] uppercase tracking-[0.22em] text-ivory">{home?.hero_primary_label ?? "Conheça os produtos"}</Link>
               <Link to="/sobre" className="inline-flex min-h-12 items-center justify-center border border-ink px-8 py-4 text-[11px] uppercase tracking-[0.22em] text-ink">{home?.hero_secondary_label ?? "Conheça a NUVE"}</Link>
@@ -108,8 +99,8 @@ function Home() {
 
       {home?.show_japan !== false && japan && (
         <section className="overflow-hidden bg-[#2b2528] text-ivory">
-          <picture className="block w-full bg-cream">{japan.image_mobile && <source media="(max-width: 639px)" srcSet={japan.image_mobile} />}<img src={japan.image_desktop} alt={japan.alt_text ?? "NUVE — tecnologia, formulação e inspiração japonesa"} loading="lazy" className="block h-auto w-full object-contain object-center" /></picture>
-          <div className="mx-auto max-w-6xl px-5 py-11 sm:px-8 sm:py-12 lg:py-16"><p className="text-[10px] uppercase tracking-[0.28em] text-champagne">Inspiração japonesa</p><h2 className="mt-3 max-w-[15ch] font-display text-4xl leading-[1.04] md:text-5xl">{japan.title ?? "Formulações desenvolvidas no Japão"}</h2><p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-ivory/75">{japan.subtitle ?? "A NUVE nasce inspirada na sofisticação do skincare japonês, unindo tecnologia, conhecimento em formulação e ativos selecionados a uma rotina moderna de cuidados com a pele."}</p><a href={japan.cta_link || "/sobre"} className="mt-7 inline-block border-b border-champagne pb-1 text-[11px] uppercase tracking-[0.2em] text-champagne">{japan.cta_label ?? "Descubra a história da NUVE"}</a></div>
+          <picture className="block w-full bg-cream">{japan.image_mobile && <source media="(max-width: 639px)" srcSet={japan.image_mobile} />}<img src={japan.image_desktop} alt={japan.alt_text ?? "NUVE — tecnologia, formulação e inspiração Japonesa"} loading="lazy" className="block h-auto w-full object-contain object-center" /></picture>
+          <div className="mx-auto max-w-6xl px-5 py-11 sm:px-8 sm:py-12 lg:py-16"><p className="text-[10px] uppercase tracking-[0.28em] text-champagne">Inspiração Japonesa</p><h2 className="mt-3 max-w-[15ch] font-display text-4xl leading-[1.04] md:text-5xl">{japan.title ?? "Formulações desenvolvidas no Japão"}</h2><p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-ivory/75">{japan.subtitle ?? "A NUVE nasce inspirada na sofisticação do Skincare Japonês, unindo tecnologia, conhecimento em formulação e ativos selecionados a uma rotina moderna de cuidados com a pele."}</p><a href={japan.cta_link || "/sobre"} className="mt-7 inline-block border-b border-champagne pb-1 text-[11px] uppercase tracking-[0.2em] text-champagne">{japan.cta_label ?? "Descubra a história da NUVE"}</a></div>
         </section>
       )}
 

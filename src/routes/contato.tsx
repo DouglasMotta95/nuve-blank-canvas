@@ -6,12 +6,12 @@ import { z } from "zod";
 export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
-      { title: "Contato — NUVE Advanced Skin Care" },
+      { title: "Contato — NUVE Advanced Skincare" },
       {
         name: "description",
-        content: "Fale com a NUVE Advanced Skin Care sobre pedidos, produtos e parcerias.",
+        content: "Fale com a NUVE Advanced Skincare sobre pedidos, produtos e parcerias.",
       },
-      { property: "og:title", content: "Contato — NUVE Advanced Skin Care" },
+      { property: "og:title", content: "Contato — NUVE Advanced Skincare" },
       { property: "og:description", content: "Atendimento humano para pedidos e dúvidas de rotina." },
     ],
   }),

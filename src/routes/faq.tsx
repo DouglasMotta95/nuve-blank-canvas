@@ -31,12 +31,12 @@ const FAQS = [
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "Perguntas frequentes — NUVE Advanced Skin Care" },
+      { title: "Perguntas frequentes — NUVE Advanced Skincare" },
       {
         name: "description",
         content: "Dúvidas sobre uso dos séruns NUVE, descontos, pagamento, prazos de entrega e devolução.",
       },
-      { property: "og:title", content: "FAQ — NUVE Advanced Skin Care" },
+      { property: "og:title", content: "FAQ — NUVE Advanced Skincare" },
       { property: "og:description", content: "Tudo sobre uso, entrega, pagamento e trocas." },
     ],
     scripts: [

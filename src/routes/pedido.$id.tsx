@@ -8,9 +8,9 @@ import { OrderTimeline, STATUS_LABEL } from "@/components/site/OrderTimeline";
 export const Route = createFileRoute("/pedido/$id")({
   head: () => ({
     meta: [
-      { title: "Seu pedido — NUVE Advanced Skin Care" },
-      { name: "description", content: "Acompanhe o status do seu pedido NUVE Advanced Skin Care." },
-      { property: "og:title", content: "Seu pedido — NUVE Advanced Skin Care" },
+      { title: "Seu pedido — NUVE Advanced Skincare" },
+      { name: "description", content: "Acompanhe o status do seu pedido NUVE Advanced Skincare." },
+      { property: "og:title", content: "Seu pedido — NUVE Advanced Skincare" },
       { property: "og:description", content: "Acompanhe o status do seu pedido." },
       { name: "robots", content: "noindex" },
     ],

@@ -8,10 +8,10 @@ export const Route = createFileRoute("/sobre")({
       {
         name: "description",
         content:
-          "Conheça a NUVE Advance Skincare: skincare premium com tecnologia japonesa, ativos de última geração e rotina simples.",
+          "Conheça a NUVE Advance Skincare: Skincare premium com tecnologia Japonesa, ativos de última geração e rotina simples.",
       },
       { property: "og:title", content: "A Marca — NUVE Advance Skincare" },
-      { property: "og:description", content: "Tecnologia japonesa e ativos selecionados em três séruns." },
+      { property: "og:description", content: "Tecnologia Japonesa e ativos selecionados em três séruns." },
     ],
   }),
   component: Sobre,
@@ -29,7 +29,7 @@ function Sobre() {
       </h1>
       <p className="mt-5 text-[15px] leading-relaxed text-ash">
         A NUVE Advance Skincare nasceu de uma inquietação simples: por que uma rotina eficaz precisa ter dez
-        etapas? Nossas fórmulas foram desenvolvidas com padrão japonês de pesquisa — pureza de ativos, texturas
+        etapas? Nossas fórmulas foram desenvolvidas com padrão Japonês de pesquisa — pureza de ativos, texturas
         leves e concentrações que respeitam a barreira cutânea.
       </p>
 

@@ -39,7 +39,7 @@ export const createMercadoPagoCheckout = createServerFn({ method: "POST" })
       items: [
         {
           id: order.order_number,
-          title: `Pedido ${order.order_number} — NUVE Advanced Skin Care`,
+          title: `Pedido ${order.order_number} — NUVE Advanced Skincare`,
           quantity: 1,
           unit_price: order.total_cents / 100,
           currency_id: "BRL",

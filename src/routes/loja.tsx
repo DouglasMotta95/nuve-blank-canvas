@@ -11,7 +11,7 @@ export const Route = createFileRoute("/loja")({
         content: "Compre os séruns NUVE: 5 EM 1, GHK-Cu e PDRN por R$ 149,90 cada. 10% OFF a partir de 2 unidades.",
       },
       { property: "og:title", content: "Loja NUVE Advance Skincare" },
-      { property: "og:description", content: "Séruns de alta performance com tecnologia japonesa." },
+      { property: "og:description", content: "Séruns de alta performance com tecnologia Japonesa." },
     ],
   }),
   component: Loja,

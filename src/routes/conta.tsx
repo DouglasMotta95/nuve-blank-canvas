@@ -10,9 +10,9 @@ export const Route = createFileRoute("/conta")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Minha conta — NUVE Advanced Skin Care" },
+      { title: "Minha conta — NUVE Advanced Skincare" },
       { name: "description", content: "Acesse sua conta NUVE para acompanhar pedidos e dados de entrega." },
-      { property: "og:title", content: "Minha conta — NUVE Advanced Skin Care" },
+      { property: "og:title", content: "Minha conta — NUVE Advanced Skincare" },
       { property: "og:description", content: "Acompanhe seus pedidos NUVE." },
       { name: "robots", content: "noindex" },
     ],

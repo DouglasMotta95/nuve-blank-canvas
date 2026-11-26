@@ -11,9 +11,9 @@ import { useSession } from "@/lib/auth";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout — NUVE Advanced Skin Care" },
+      { title: "Checkout — NUVE Advanced Skincare" },
       { name: "description", content: "Finalize seu pedido NUVE com pagamento seguro via Mercado Pago." },
-      { property: "og:title", content: "Checkout — NUVE Advanced Skin Care" },
+      { property: "og:title", content: "Checkout — NUVE Advanced Skincare" },
       { property: "og:description", content: "Pagamento seguro por Pix, cartão ou boleto." },
       { name: "robots", content: "noindex" },
     ],
