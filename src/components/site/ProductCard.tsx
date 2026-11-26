@@ -27,11 +27,17 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-xl leading-tight text-ink">{product.name}</h3>
         <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ash">{product.tagline}</p>
+        {product.benefits.length > 0 && (
+          <ul className="mt-3 space-y-1 text-[13px] text-ash">
+            {product.benefits.slice(0, 3).map((b) => <li key={b} className="flex gap-2"><span className="text-champagne">✦</span>{b}</li>)}
+          </ul>
+        )}
         <div className="mt-4 flex-1" />
-        <p className="text-base font-medium text-ink">{brl(price)}</p>
+        {product.sale_price_cents && product.sale_price_cents > 0 && product.sale_price_cents < product.price_cents ? <p className="text-xs text-ash line-through">{brl(product.price_cents)}</p> : null}
+        <p className="font-display text-3xl text-ink">{brl(price)}</p>
         <p className="text-[11px] text-ash">{installments(price)}</p>
-        <span className="mt-4 inline-block border-b border-clay pb-1 text-[11px] uppercase tracking-[0.18em] text-clay">
-          Ver produto
+        <span className="mt-4 inline-flex min-h-12 items-center justify-center bg-clay px-6 text-[11px] uppercase tracking-[0.22em] text-ivory transition-opacity group-hover:opacity-90">
+          Comprar agora
         </span>
       </div>
     </Link>

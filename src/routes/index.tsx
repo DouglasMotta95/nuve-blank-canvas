@@ -3,6 +3,7 @@ import { useBanners, useProducts, useReviews, useSetting } from "@/lib/catalog";
 import { ProductCard } from "@/components/site/ProductCard";
 import { AutoCarousel } from "@/components/site/AutoCarousel";
 import { VipListSection } from "@/components/site/VipListSection";
+import aberturaAsset from "@/assets/nuve-abertura.jpg.asset.json";
 
 const DEFAULT_PILLARS = [
   { title: "Formulações desenvolvidas no Japão", text: "Tecnologia e conhecimento em Skincare traduzidos para uma rotina moderna de cuidados com a pele." },
@@ -65,6 +66,14 @@ function Home() {
 
   return (
     <div className="nuve-reveal overflow-x-hidden">
+      <section aria-label="NUVE Advanced Skincare — Sua melhor versão" className="relative w-full bg-cream">
+        <img src={aberturaAsset.url} alt="Três mulheres sorrindo segurando os séruns NUVE GHK-Cu, 5 em 1 e PDRN — Sua melhor versão" fetchPriority="high" decoding="async" className="block h-auto w-full" />
+        <Link to="/loja" aria-label="Conheça a NUVE — ver produtos" className="absolute left-[2.6%] top-[75.6%] h-[7.2%] w-[23.4%] rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne" />
+        <div className="flex justify-center px-4 py-4 sm:hidden">
+          <Link to="/loja" className="inline-flex min-h-12 w-full items-center justify-center bg-clay px-8 text-[11px] uppercase tracking-[0.22em] text-ivory">Conheça a NUVE →</Link>
+        </div>
+      </section>
+
       <section className="bg-blush/45">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-4 lg:py-24">
           <div className="mx-auto max-w-4xl text-center">
