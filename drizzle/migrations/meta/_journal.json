@@ -43,6 +43,20 @@
       "when": 1788965252781,
       "tag": "0005_vip_waitlist",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795698181892,
+      "tag": "0006_restrict_site_settings_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795698202121,
+      "tag": "0007_site_settings_allow_identity",
+      "breakpoints": true
     }
   ]
 }
