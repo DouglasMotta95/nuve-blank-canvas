@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Store the home opening image in the existing banners table with placement `hero`; use the dedicated principal editor so it cannot affect other placements. Reuse the admin-validated media uploader and existing banner RLS for replacements.

@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadMedia } from "@/lib/media.functions";
+import { PrincipalBannerEditor } from "@/components/site/PrincipalBannerEditor";
 
 export const Route = createFileRoute("/admin/banners")({
   head: () => ({
@@ -12,6 +13,10 @@ export const Route = createFileRoute("/admin/banners")({
       { title: "Imagens e banners — Painel NUVE" },
       { name: "description", content: "Gerencie banners, imagens e textos da página inicial NUVE." },
       { name: "robots", content: "noindex,nofollow" },
+      { property: "og:title", content: "Imagens e banners — Painel NUVE" },
+      { property: "og:description", content: "Gestão das imagens da NUVE." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminBanners,
@@ -124,6 +129,8 @@ function AdminBanners() {
         </p>
       </header>
 
+      <PrincipalBannerEditor banner={(data ?? []).find((banner) => banner.placement === "hero")} loading={isLoading} uploadFile={uploadFile} onChanged={refresh} />
+
       <section className="border border-border bg-card p-5">
         <h2 className="font-display text-2xl text-ink">Adicionar imagem ou banner</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -149,7 +156,7 @@ function AdminBanners() {
 
       {isLoading && <div className="h-40 animate-pulse bg-cream" />}
       <div className="space-y-5">
-        {(data ?? []).map((banner) => <BannerEditor key={banner.id} banner={banner} onChanged={refresh} uploadFile={uploadFile} />)}
+        {(data ?? []).filter((banner) => banner.placement !== "hero").map((banner) => <BannerEditor key={banner.id} banner={banner} onChanged={refresh} uploadFile={uploadFile} />)}
       </div>
     </div>
   );

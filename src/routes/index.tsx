@@ -3,7 +3,8 @@ import { useBanners, useProducts, useReviews, useSetting } from "@/lib/catalog";
 import { ProductCard } from "@/components/site/ProductCard";
 import { AutoCarousel } from "@/components/site/AutoCarousel";
 import { VipListSection } from "@/components/site/VipListSection";
-import aberturaAsset from "@/assets/nuve-abertura.jpg.asset.json";
+import aberturaAsset from "@/assets/nuve-abertura-nova.jpg.asset.json";
+import { Button } from "@/components/ui/button";
 
 const DEFAULT_PILLARS = [
   { title: "Formulações desenvolvidas no Japão", text: "Tecnologia e conhecimento em Skincare traduzidos para uma rotina moderna de cuidados com a pele." },
@@ -42,6 +43,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Conheça os séruns NUVE. Skincare sofisticado, formulações desenvolvidas no Japão e 10% OFF levando 2 ou mais unidades elegíveis." },
       { property: "og:title", content: "NUVE Advance Skincare" },
       { property: "og:description", content: "Tecnologia Japonesa. Ativos selecionados. Skincare para a vida real." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -54,6 +57,7 @@ function Home() {
   const { data: home } = useSetting<HomeContent>("home_content");
 
   const japan = (banners ?? []).find((banner) => banner.placement === "japan");
+  const principal = (banners ?? []).find((banner) => banner.placement === "hero");
   const editorial = (banners ?? []).filter((banner) => ["science", "editorial", "promotional", "fixed"].includes(banner.placement));
   const lineDetails = (banners ?? []).filter((banner) => banner.placement === "line_details");
   const pillars = home?.pillars?.length ? home.pillars : DEFAULT_PILLARS;
@@ -66,11 +70,12 @@ function Home() {
 
   return (
     <div className="nuve-reveal overflow-x-hidden">
-      <section aria-label="NUVE Advanced Skincare — Sua melhor versão" className="relative w-full bg-cream">
-        <img src={aberturaAsset.url} alt="Três mulheres sorrindo segurando os séruns NUVE GHK-Cu, 5 em 1 e PDRN — Sua melhor versão" fetchPriority="high" decoding="async" className="block h-auto w-full" />
-        <Link to="/loja" aria-label="Conheça a NUVE — ver produtos" className="absolute left-[2.6%] top-[75.6%] h-[7.2%] w-[23.4%] rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne" />
-        <div className="flex justify-center px-4 py-4 sm:hidden">
-          <Link to="/loja" className="inline-flex min-h-12 w-full items-center justify-center bg-clay px-8 text-[11px] uppercase tracking-[0.22em] text-ivory">Conheça a NUVE →</Link>
+      <section aria-label="Banner principal NUVE" className="w-full bg-cream">
+        <img src={principal?.image_desktop ?? aberturaAsset.url} alt={principal?.alt_text ?? "NUVE Advanced Skincare — Sua melhor versão"} fetchPriority="high" decoding="async" className="block h-auto w-full" />
+        <div className="flex justify-center px-4 py-4">
+          <Button asChild className="min-h-12 w-full rounded-none bg-clay px-8 text-[11px] uppercase tracking-[0.22em] text-ivory hover:bg-clay/90 sm:w-auto">
+            <Link to="/loja">Conheça a NUVE →</Link>
+          </Button>
         </div>
       </section>
 

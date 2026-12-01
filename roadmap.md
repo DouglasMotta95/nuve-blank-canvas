@@ -1,5 +1,8 @@
 # Roadmap NUVE Advanced
 
+- [x] Substituir a arte de abertura sem sobreposições e manter o botão independente para a loja
+- [x] Editor do banner principal no painel com upload, prévia e salvamento verificados
+
 - [x] Rastreamento de pedido público (nº do pedido + e-mail) com linha do tempo e código de rastreio
 - [x] Auditoria de estoque no painel (quem alterou, quando, motivo)
 - [x] Estoque reservado x disponível para evitar venda acima do limite
