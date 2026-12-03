@@ -1,5 +1,10 @@
 # Roadmap NUVE Advanced
 
+- [x] Eliminar a imagem antiga no carregamento inicial e usar apenas o banner ativo aprovado
+- [x] Restaurar depoimentos originais e ordenar home: banner, produtos, depoimentos, kits, marca, rodapé
+- [x] Transferir Ciência e Tecnologia para Ativos, preservando o conteúdo existente
+- [x] Simplificar chamadas repetidas e verificar primeira abertura e compra em computador e celular
+
 - [x] Reorganizar a home: banner, quatro produtos, ciência e tecnologia, marca, kits e contato
 - [x] Substituir a chamada de pré-lançamento da Lista VIP por uma chamada comercial sem apagar cadastros
 - [x] Verificar navegação de compra, apresentação mobile/desktop e desempenho da home

@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Store the home opening image in the existing banners table with placement `hero`; use the dedicated principal editor so it cannot affect other placements. Reuse the admin-validated media uploader and existing banner RLS for replacements.
+- Load public home banners before rendering through a publishable-key server function and route query; do not use a static image fallback, so admin replacements appear on the first render without old-image flashes.

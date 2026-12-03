@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useProducts } from "@/lib/catalog";
+import { useBanners, useProducts } from "@/lib/catalog";
 
 export const Route = createFileRoute("/ativos")({
   head: () => ({
@@ -12,6 +12,8 @@ export const Route = createFileRoute("/ativos")({
       },
       { property: "og:title", content: "Ativos & Tecnologia — NUVE" },
       { property: "og:description", content: "A ciência por trás de cada fórmula NUVE." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Ativos,
@@ -19,9 +21,22 @@ export const Route = createFileRoute("/ativos")({
 
 function Ativos() {
   const { data: products } = useProducts();
+  const { data: banners } = useBanners("science");
+  const science = banners?.[0];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14">
+    <div>
+      {science && <section aria-label="Ciência e tecnologia NUVE" className="w-full border-b border-border bg-ivory">
+        <picture className="block w-full bg-cream/50">
+          {science.image_mobile && <source media="(max-width: 639px)" srcSet={science.image_mobile} />}
+          <img src={science.image_desktop} alt={science.alt_text ?? science.title ?? "Ciência e tecnologia NUVE"} decoding="async" className="block h-auto w-full object-contain object-center" />
+        </picture>
+        <div className="mx-auto max-w-5xl px-4 py-9">
+          {science.title && <h2 className="font-display text-3xl text-ink">{science.title}</h2>}
+          {science.subtitle && <p className="mt-3 text-sm leading-relaxed text-ash">{science.subtitle}</p>}
+        </div>
+      </section>}
+      <div className="mx-auto max-w-5xl px-4 py-14">
       <p className="eyebrow">Ativos & tecnologia</p>
       <h1 className="mt-2 font-display text-4xl leading-tight text-ink md:text-5xl">
         A ciência por trás de cada gota
@@ -53,6 +68,7 @@ function Ativos() {
             </Link>
           </section>
         ))}
+      </div>
       </div>
     </div>
   );

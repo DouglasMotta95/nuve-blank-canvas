@@ -1,8 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useBanners, useProducts, useSetting } from "@/lib/catalog";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { useProducts, useReviews, useSetting } from "@/lib/catalog";
 import { ProductCard } from "@/components/site/ProductCard";
 import { HomeKitsSection } from "@/components/site/HomeKitsSection";
-import aberturaAsset from "@/assets/nuve-abertura-nova.jpg.asset.json";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { getPublicBanners } from "@/lib/public-banners.functions";
 import { Button } from "@/components/ui/button";
 
 type HomeContent = {
@@ -15,10 +16,25 @@ type HomeContent = {
   products_title?: string;
   products_subtitle?: string;
   show_products?: boolean;
-  show_editorial?: boolean;
+  reviews_eyebrow?: string;
+  reviews_title?: string;
 };
 
+const homeBannersQuery = queryOptions({
+  queryKey: ["home-banners"],
+  queryFn: () => getPublicBanners(),
+  staleTime: 0,
+});
+
+function HomeError() {
+  const router = useRouter();
+  return <div role="alert" className="px-4 py-16 text-center"><p className="text-ash">Não foi possível carregar a página.</p><Button onClick={() => void router.invalidate()} className="mt-4">Tentar novamente</Button></div>;
+}
+
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.fetchQuery(homeBannersQuery),
+  errorComponent: HomeError,
+  notFoundComponent: () => <p className="px-4 py-16 text-center">Página não encontrada.</p>,
   head: () => ({
     meta: [
       { title: "NUVE Advance Skincare — Tecnologia, ativos e autocuidado" },
@@ -33,48 +49,29 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { data: banners } = useBanners();
+  const { data: banners } = useSuspenseQuery({ ...homeBannersQuery, initialData: Route.useLoaderData() });
+  const { data: reviews } = useReviews();
   const { data: products } = useProducts();
   const { data: home } = useSetting<HomeContent>("home_content");
 
   const principal = (banners ?? []).find((banner) => banner.placement === "hero");
-  const science = (banners ?? []).find((banner) => banner.placement === "science");
   const about = (banners ?? []).find((banner) => banner.placement === "about");
 
   return (
     <div className="overflow-x-hidden">
       <section aria-label="Banner principal NUVE" className="w-full bg-cream">
-        <img
-          src={principal?.image_desktop ?? aberturaAsset.url}
+        <h1 className="sr-only">NUVE Advanced Skincare</h1>
+        {principal && <img
+          src={principal.image_desktop}
           alt={principal?.alt_text ?? "NUVE Advanced Skincare — Sua melhor versão"}
           fetchPriority="high"
           decoding="async"
           className="block h-auto w-full"
-        />
+        />}
         <div className="flex justify-center px-4 py-4">
           <Button asChild className="min-h-12 w-full rounded-none bg-clay px-8 text-[11px] uppercase tracking-[0.22em] text-ivory hover:bg-clay/90 sm:w-auto">
             <Link to="/loja">Conheça a NUVE →</Link>
           </Button>
-        </div>
-        <div className="bg-blush/45">
-          <div className="mx-auto max-w-4xl px-4 py-10 text-center sm:px-6 sm:py-12">
-            <p className="eyebrow">{home?.hero_eyebrow ?? "NUVE Advance Skincare"}</p>
-            <h1 className="mx-auto mt-3 max-w-[17ch] font-display text-[38px] leading-[1.02] text-ink sm:text-[46px] md:text-[54px]">
-              {home?.hero_title ?? "Tecnologia Japonesa. Ativos selecionados. Skincare para a vida real."}
-            </h1>
-            <p className="mx-auto mt-4 max-w-[58ch] text-[15px] leading-relaxed text-ash">
-              {home?.hero_subtitle ?? "A Nuve une a sofisticação do Skincare Japonês a fórmulas cuidadosamente desenvolvidas com ativos selecionados para transformar o cuidado com a pele em uma experiência simples, prática e especial."}
-            </p>
-            <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a href="#produtos" className="inline-flex min-h-12 items-center justify-center bg-ink px-8 py-4 text-[11px] uppercase tracking-[0.22em] text-ivory">
-                {home?.hero_primary_label ?? "Conheça os produtos"}
-              </a>
-              <Link to="/sobre" className="inline-flex min-h-12 items-center justify-center border border-ink px-8 py-4 text-[11px] uppercase tracking-[0.22em] text-ink">
-                {home?.hero_secondary_label ?? "Conheça a NUVE"}
-              </Link>
-            </div>
-            <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-clay sm:tracking-[0.18em]">10% OFF levando 2 ou mais unidades elegíveis</p>
-          </div>
         </div>
       </section>
 
@@ -99,20 +96,14 @@ function Home() {
         </section>
       )}
 
-      {home?.show_editorial !== false && science && (
-        <section id="ciencia-e-tecnologia" aria-labelledby="ciencia-title" className="border-t border-border bg-ivory">
-          <picture className="block w-full bg-cream/50">
-            {science.image_mobile && <source media="(max-width: 639px)" srcSet={science.image_mobile} />}
-            <img src={science.image_desktop} alt={science.alt_text ?? science.title ?? "Ciência e tecnologia NUVE"} loading="lazy" decoding="async" className="block h-auto w-full object-contain object-center" />
-          </picture>
-          <div className="mx-auto max-w-6xl px-5 py-9 sm:px-8 sm:py-10">
-            <p className="eyebrow">Ciência e tecnologia</p>
-            {science.title && <h2 id="ciencia-title" className="mt-3 max-w-[18ch] font-display text-3xl leading-tight text-ink md:text-4xl xl:text-5xl">{science.title}</h2>}
-            {science.subtitle && <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-ash">{science.subtitle}</p>}
-            <a href={science.cta_link || "/ativos"} className="mt-5 inline-block border-b border-clay pb-1 text-[11px] uppercase tracking-[0.2em] text-clay">{science.cta_label ?? "Ativos & Tecnologia"}</a>
-          </div>
+      {(reviews?.length ?? 0) > 0 && (
+        <section id="depoimentos" aria-labelledby="depoimentos-title" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16">
+          <div className="text-center"><p className="eyebrow">{home?.reviews_eyebrow ?? "Experiências NUVE"}</p><h2 id="depoimentos-title" className="mt-2 font-display text-4xl text-ink">{home?.reviews_title ?? "O que nossas clientes contam"}</h2></div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{(reviews ?? []).slice(0, 3).map((review) => <figure key={review.id} className="border border-border bg-card p-6"><div className="text-clay" aria-label={`${review.rating} de 5 estrelas`}>{"★".repeat(review.rating)}</div><blockquote className="mt-3 text-sm leading-relaxed text-ash">“{review.comment}”</blockquote><figcaption className="mt-4 text-[11px] uppercase tracking-[0.18em] text-ink">{review.author_name}</figcaption></figure>)}</div>
         </section>
       )}
+
+      <HomeKitsSection />
 
       {about && (
         <section id="a-marca-nuve" aria-labelledby="marca-title" className="border-t border-border bg-blush/35">
@@ -129,7 +120,6 @@ function Home() {
         </section>
       )}
 
-      <HomeKitsSection />
     </div>
   );
 }
